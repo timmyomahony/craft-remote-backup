@@ -16,6 +16,11 @@ class OtherS3Provider extends AWSProvider
         return Craft::parseEnv($this->plugin->settings->otherS3Endpoint);
     }
 
+    protected function usePathStyleEndpoint(): bool
+    {
+        return true;
+    }
+
     protected function getAccessKey(): ?string {
         return Craft::parseEnv($this->plugin->settings->otherS3AccessKey);
     }

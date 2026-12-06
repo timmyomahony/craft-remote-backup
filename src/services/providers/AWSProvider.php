@@ -162,6 +162,9 @@ class AWSProvider extends ProviderService
         if ($endpoint) {
             $options['endpoint'] = $endpoint;
         }
+        if ($this->usePathStyleEndpoint()) {
+            $options['use_path_style_endpoint'] = true;
+        }
         if ($this->getAccessKey() && $this->getSecretKey()) {
             $options['credentials'] = [
                 'key'    => $this->getAccessKey(),
@@ -180,6 +183,16 @@ class AWSProvider extends ProviderService
     protected function getEndpoint(): ?string
     {
         return null;
+    }
+
+    /**
+     * Whether to address buckets by path (endpoint/bucket/key) instead of
+     * by hostname (bucket.endpoint/key). Some S3-compatible services, such
+     * as Infomaniak Swiss Backup, only support the path style.
+     */
+    protected function usePathStyleEndpoint(): bool
+    {
+        return false;
     }
 
     protected function getAccessKey(): ?string {

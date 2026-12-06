@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- "Other S3-Compliant Provider" now uses path-style requests (`endpoint/bucket/key`), so it works with services that don't support bucket subdomains, such as Infomaniak Swiss Backup
+
 ## [5.2.2] - 2025-11-21
 
 ### Fixed
